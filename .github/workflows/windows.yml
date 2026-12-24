@@ -1,0 +1,42 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DQBOT_TESTS=ON
+      - name: Build
+        run: cmake --build build --config Release --target Qbot_VST3 QbotTests --parallel
+      - name: Test the sound
+        run: '"$(find build -name QbotTests.exe | head -1)" audio'
+      - name: Test the mouse controls
+        run: '"$(find build -name QbotTests.exe | head -1)" mouse'
+      - name: Take pictures
+        run: '"$(find build -name QbotTests.exe | head -1)" shots shots'
+      - name: Check it as a host would (pluginval, strictest level)
+        run: |
+          curl -fL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+          unzip -q pluginval.zip -d pluginval
+          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --timeout-ms 300000 --validate "$(cygpath -w "$PWD/build/Qbot_artefacts/Release/VST3/Qbot.vst3")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Qbot-Windows
+          path: build/Qbot_artefacts/Release/VST3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: shots
