@@ -1,0 +1,14 @@
+Qbot for Windows (64-bit VST3)
+
+1. Close Cubase.
+2. Copy the whole Qbot.vst3 folder to:
+   C:\Program Files\Common Files\VST3
+   Windows will ask for permission. Choose Continue.
+3. Start Cubase. Qbot is under the EQ effects.
+
+If it doesn't show up, open Studio > VST Plug-in Manager and rescan.
+
+To remove it, close Cubase and delete that Qbot.vst3 folder.
+
+Qbot is free software under the AGPLv3 licence (see LICENSE.txt).
+Source code: https://github.com/kingmike1975-cell/Qbot
