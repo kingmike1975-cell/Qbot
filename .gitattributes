@@ -2,3 +2,4 @@
 *.bat text eol=crlf
 *.sh text eol=lf
 *.ttf binary
+Assets/install-windows.txt text eol=crlf
