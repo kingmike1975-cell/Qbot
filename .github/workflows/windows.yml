@@ -63,5 +63,4 @@ jobs:
           test -d Qbot-Windows/Qbot.vst3
           mkdir pack && mv Qbot-Windows/Qbot.vst3 pack/ && cp LICENSE pack/LICENSE.txt && cp Assets/install-windows.txt "pack/How to install.txt"
           (cd pack && zip -qr "../Qbot-$V-Windows.zip" .)
-          (cd pictures && zip -qr ../pictures.zip .)
-          gh release create "v$V" --draft --target "$GITHUB_SHA" --title "Qbot $V" --notes "Windows VST3. Unzip it and follow How to install.txt." "Qbot-$V-Windows.zip" pictures.zip
+          gh release create "v$V" --draft --target "$GITHUB_SHA" --title "Qbot $V" --notes "Windows VST3. Unzip it and follow How to install.txt." "Qbot-$V-Windows.zip"
