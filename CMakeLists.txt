@@ -69,4 +69,7 @@ if(QBOT_TESTS)
     target_compile_definitions(QbotTests PRIVATE
         $<TARGET_PROPERTY:Qbot,COMPILE_DEFINITIONS>)
     target_link_libraries(QbotTests PRIVATE Qbot QbotData)
+    if(MSVC) # the tests keep whole plug-ins on the stack; Windows gives only 1 MB by default
+        target_link_options(QbotTests PRIVATE /STACK:8388608)
+    endif()
 endif()

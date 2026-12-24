@@ -22,10 +22,13 @@ jobs:
       - name: Test the sound
         run: '"$(find build -name QbotTests.exe | head -1)" audio'
       - name: Test the mouse controls
+        if: ${{ !cancelled() }}
         run: '"$(find build -name QbotTests.exe | head -1)" mouse'
       - name: Take pictures
+        if: ${{ !cancelled() }}
         run: '"$(find build -name QbotTests.exe | head -1)" shots shots'
       - name: Check it as a host would (pluginval, strictest level)
+        if: ${{ !cancelled() }}
         run: |
           curl -fL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
           unzip -q pluginval.zip -d pluginval
